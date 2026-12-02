@@ -126,6 +126,7 @@ main section + section{border-top:1px solid var(--line)}
 .team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
 .member{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;padding:22px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--band);color:var(--band-ink);font-family:var(--display);font-weight:700;font-size:1.1rem;letter-spacing:.02em}
+img.avatar{object-fit:cover;padding:0;box-shadow:0 0 0 2px var(--line)}
 .member h3{font-size:1.2rem}
 .member .field{display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:2px 0 8px}
 .member p{color:var(--muted);font-size:.95rem}
@@ -561,7 +562,7 @@ footer a{color:var(--band-ink)}
     <h2 class="sec-title">Members</h2>
     <div class="team">
       <article class="member">
-        <div class="avatar" aria-hidden="true">AV</div>
+        <img class="avatar" src="img/team/vato.jpg" alt="Alessandro Vato" width="56" height="56">
         <div><h3>Alessandro Vato</h3><span class="field">Engineering · Founder</span><p>Started the study group in fall 2025. His research designs brain-computer interfaces that change how a person experiences the world, for rehabilitation.</p></div>
       </article>
       <article class="member">
@@ -569,7 +570,7 @@ footer a{color:var(--band-ink)}
         <div><h3>Milton Shinberg</h3><span class="field">Architecture</span><p>Founding member. Author of the <em>Essential Guide to Human-Centered Architectural Design</em>, on how people experience the places they live in.</p></div>
       </article>
       <article class="member">
-        <div class="avatar" aria-hidden="true">MB</div>
+        <img class="avatar" src="img/team/botturi.jpg" alt="Marta Botturi" width="56" height="56">
         <div><h3>Marta Botturi</h3><span class="field">Architecture</span><p>Founding member. Brings the architect’s view of space, gesture, metaphor and memory, and presented to the group in spring 2026.</p></div>
       </article>
       <article class="member">
