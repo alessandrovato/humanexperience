@@ -67,6 +67,13 @@ nav a:hover{background:rgba(255,255,255,.08)}
 .hero h1{font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:800;max-width:18ch}
 .hero .lede{font-size:1.15rem;max-width:60ch;opacity:.95}
 .hero .q{font-family:var(--display);font-style:italic;font-weight:600;font-size:1.25rem;max-width:44ch;border-left:3px solid var(--accent);padding-left:14px}
+.hero.has-art .wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;column-gap:40px}
+.hero.has-art .txt{display:grid;gap:18px;align-content:start}
+.hero-art{margin:0}
+.hero-art img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero-art figcaption{font-size:.78rem;opacity:.8;margin-top:8px}
+.hero-art figcaption a{color:inherit}
+@media (max-width:760px){.hero.has-art .wrap{grid-template-columns:minmax(0,1fr)}.hero-art img{aspect-ratio:16/10}}
 
 /* Body sections */
 main section{padding-block:48px}
@@ -169,10 +176,13 @@ footer a{color:var(--band-ink)}
 
 <!-- ================= HOME ================= -->
 <div class="page" id="page-home">
-  <div class="hero"><div class="wrap">
-    <div class="eyebrow">ARCHE · Academic Research Center of Human Experience</div>
-    <h1>What is human experience?</h1>
-    <p class="lede">An interdisciplinary study group at The Catholic University of America. We bring neuroscience, engineering, psychology, art, architecture, marketing, philosophy and theology into dialogue around one of the most fundamental questions we can ask.</p>
+  <div class="hero has-art"><div class="wrap">
+    <div class="txt">
+      <div class="eyebrow">ARCHE · Academic Research Center of Human Experience</div>
+      <h1>What is human experience?</h1>
+      <p class="lede">An interdisciplinary study group at The Catholic University of America. We bring neuroscience, engineering, psychology, art, architecture, marketing, philosophy and theology into dialogue around one of the most fundamental questions we can ask.</p>
+    </div>
+    <figure class="hero-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rembrandt_-_The_Philosopher_in_Meditation.jpg?width=900" alt="Rembrandt, Philosopher in Meditation, 1632" loading="eager" onerror="this.closest('figure').remove()"><figcaption>Rembrandt, Philosopher in Meditation, 1632. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Philosopher_in_Meditation.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
   </div></div>
 
   <section><div class="wrap two">
@@ -275,10 +285,13 @@ footer a{color:var(--band-ink)}
 
 <!-- ================= PERCEPTION ================= -->
 <div class="page" id="page-perception" hidden>
-  <div class="hero"><div class="wrap">
-    <div class="eyebrow">Roundtable · Neural engineering, Psychology, Neuroscience</div>
-    <h1>From Signal to Experience</h1>
-    <p class="q">How can an organism have an experience? How does the activity of neurons become a color, a fear, a smell remembered from childhood?</p>
+  <div class="hero has-art"><div class="wrap">
+    <div class="txt">
+      <div class="eyebrow">Roundtable · Neural engineering, Psychology, Neuroscience</div>
+      <h1>From Signal to Experience</h1>
+      <p class="q">How can an organism have an experience? How does the activity of neurons become a color, a fear, a smell remembered from childhood?</p>
+    </div>
+    <figure class="hero-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/CajalHippocampus.jpeg?width=900" alt="Santiago Ramón y Cajal, drawing of the hippocampus" loading="eager" onerror="this.closest('figure').remove()"><figcaption>Santiago Ramón y Cajal, drawing of the hippocampus. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:CajalHippocampus.jpeg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
   </div></div>
 
   <section><div class="wrap two">
@@ -334,10 +347,13 @@ footer a{color:var(--band-ink)}
 
 <!-- ================= DWELLING ================= -->
 <div class="page" id="page-dwelling" hidden>
-  <div class="hero"><div class="wrap">
-    <div class="eyebrow">Roundtable · Architecture, Art</div>
-    <h1>Dwelling: Space, Body &amp; Memory</h1>
-    <p class="q">What is the experience of an architectural space? What experience can we have of a painting, a building, a church?</p>
+  <div class="hero has-art"><div class="wrap">
+    <div class="txt">
+      <div class="eyebrow">Roundtable · Architecture, Art</div>
+      <h1>Dwelling: Space, Body &amp; Memory</h1>
+      <p class="q">What is the experience of an architectural space? What experience can we have of a painting, a building, a church?</p>
+    </div>
+    <figure class="hero-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Giovanni_Battista_Piranesi_-_Carceri_Series%2C_Plate_XIV_-_Google_Art_Project.jpg?width=900" alt="Giovanni Battista Piranesi, Imaginary Prisons, Plate XIV" loading="eager" onerror="this.closest('figure').remove()"><figcaption>Giovanni Battista Piranesi, Imaginary Prisons, Plate XIV. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Piranesi_-_Carceri_Series%2C_Plate_XIV_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>
   </div></div>
 
   <section><div class="wrap two">
