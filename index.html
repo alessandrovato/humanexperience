@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Study Group on Human Experience</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter+Tight:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: follows the BCIRehab Lab Google Site — solid blue nav + hero band, white reading body, card row with blue buttons, blue three-column footer. One "page" per roundtable, routed on the hash. */
+:root{
+  --bg:#ffffff;
+  --surface:#f3f6fb;
+  --fg:#1c1c1c;
+  --muted:#595959;
+  --line:#dfe5ee;
+  --band:#22508f;
+  --band-deep:#1a3f72;
+  --band-ink:#eaebed;
+  --btn:#22508f;
+  --btn-ink:#ffffff;
+  --link:#1155cc;
+  --accent:#b3261e;
+  --chip:#e8eef8;
+  --chip-ink:#1a3f72;
+  --display:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --wrap:1080px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1520;--surface:#161f2e;--fg:#e7eaf0;--muted:#a7b0bf;--line:#273246;
+  --band:#1b3f72;--band-deep:#132e55;--band-ink:#eef1f6;--btn:#7fb0f0;--btn-ink:#0b1424;
+  --link:#8db9f5;--accent:#f08a80;--chip:#1e2c44;--chip-ink:#c9dbf7;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1520;--surface:#161f2e;--fg:#e7eaf0;--muted:#a7b0bf;--line:#273246;
+  --band:#1b3f72;--band-deep:#132e55;--band-ink:#eef1f6;--btn:#7fb0f0;--btn-ink:#0b1424;
+  --link:#8db9f5;--accent:#f08a80;--chip:#1e2c44;--chip-ink:#c9dbf7;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--band);color:var(--band-ink)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--band-ink);text-decoration:none;white-space:nowrap}
+.brand small{display:block;font-family:var(--body);font-weight:400;font-size:.72rem;opacity:.8;letter-spacing:.04em}
+nav{margin-left:auto;min-width:0;max-width:100%;overflow-x:auto}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:8px 12px;color:var(--band-ink);text-decoration:none;font-weight:500;font-size:.92rem;white-space:nowrap;border-bottom:3px solid transparent}
+nav a[aria-current="page"]{border-bottom-color:var(--accent)}
+nav a:hover{background:rgba(255,255,255,.08)}
+
+/* Hero */
+.hero{background:var(--band);color:var(--band-ink)}
+.hero .wrap{padding-block:56px 64px;display:grid;gap:18px}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.85}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:800;max-width:18ch}
+.hero .lede{font-size:1.15rem;max-width:60ch;opacity:.95}
+.hero .q{font-family:var(--display);font-style:italic;font-weight:600;font-size:1.25rem;max-width:44ch;border-left:3px solid var(--accent);padding-left:14px}
+
+/* Body sections */
+main section{padding-block:48px}
+main section + section{border-top:1px solid var(--line)}
+.sec-title{font-size:1.7rem;font-weight:700;margin-bottom:18px}
+.prose{max-width:68ch;display:grid;gap:14px}
+.prose em.hi{font-style:italic;font-weight:600;color:var(--accent)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.aside{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:10px}
+.aside h3{font-size:1.05rem}
+.aside ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* Buttons */
+.btn{display:inline-block;background:var(--btn);color:var(--btn-ink);text-decoration:none;font-weight:600;padding:9px 16px;border-radius:4px;font-size:.95rem;justify-self:start}
+.btn:hover{filter:brightness(1.1)}
+
+/* Roundtable cards */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media (max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;padding:24px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.card .tag{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card h3{font-size:1.35rem}
+.card p{color:var(--muted)}
+
+/* Timeline */
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:760px}
+.timeline li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding-block:14px;border-top:1px solid var(--line)}
+.timeline li:first-child{border-top:0}
+.timeline time{font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
+.timeline b{display:block}
+@media (max-width:520px){.timeline li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* People */
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.person{padding:14px 16px;border-left:3px solid var(--band);background:var(--surface)}
+.person span{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.person.open{border-left-style:dashed;color:var(--muted)}
+
+/* Topic page parts */
+.voices{display:grid;gap:18px}
+.voice{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding-block:14px;border-top:1px solid var(--line)}
+.voice:first-child{border-top:0}
+.voice .who{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.voice .who small{display:block;text-transform:none;letter-spacing:0;font-weight:400}
+@media (max-width:560px){.voice{grid-template-columns:minmax(0,1fr);gap:4px}}
+.questions{counter-reset:q;list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:72ch}
+.questions li{counter-increment:q;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:8px;font-size:1.08rem}
+.questions li::before{content:"Q" counter(q);font-family:var(--display);font-weight:700;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--chip);color:var(--chip-ink);padding:4px 10px;border-radius:999px;font-size:.88rem}
+.reads{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.reads li{display:grid;gap:2px}
+.reads small{color:var(--muted)}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pager a{text-decoration:none;font-weight:600}
+
+/* Footer */
+footer{background:var(--band-deep);color:var(--band-ink)}
+footer .wrap{padding-block:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+footer h3{font-size:1rem;margin-bottom:10px}
+footer p,footer li{font-size:.92rem;opacity:.92}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer a{color:var(--band-ink)}
+@media (max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.page{display:block}
+@media (prefers-reduced-motion:no-preference){.page{animation:fade .25s ease-out}}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home">Study Group on Human Experience<small>The Catholic University of America</small></a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="#home" data-link="home">Home</a></li>
+        <li><a href="#perception" data-link="perception">Brain &amp; Perception</a></li>
+        <li><a href="#dwelling" data-link="dwelling">Space &amp; Memory</a></li>
+        <li><a href="#interface" data-link="interface">Value &amp; Freedom</a></li>
+        <li><a href="#truth" data-link="truth">The Whole Person</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<div class="page" id="page-home">
+  <div class="hero"><div class="wrap">
+    <div class="eyebrow">ARCHE · Academic Research Center of Human Experience</div>
+    <h1>What is human experience?</h1>
+    <p class="lede">An interdisciplinary study group at The Catholic University of America. We bring neuroscience, engineering, psychology, art, architecture, marketing, philosophy and theology into dialogue around one of the most fundamental questions we can ask.</p>
+  </div></div>
+
+  <section><div class="wrap two">
+    <div class="prose">
+      <h2 class="sec-title">Why this group</h2>
+      <p>The brain transforms physical signals from the environment into neural activity, and then into what we call <em class="hi">experience</em>. Neuroscientists can trace a signal from the retina to the visual cortex, yet how that activity becomes the experience of a color remains a mystery. The same question returns in every field: the experience of an architectural space, of a painting, of a memory carried since childhood.</p>
+      <p>The growing reach of artificial intelligence makes this a good moment to ask old questions in a new light. We meet in person, roughly once a month, as a small group of researchers who want to listen to and learn from other disciplines, even when that takes us outside our comfort zone.</p>
+      <p>The only requirement is a genuine desire to listen and learn.</p>
+    </div>
+    <aside class="aside">
+      <h3>How we meet</h3>
+      <ul>
+        <li>One hour, about every 3 to 4 weeks</li>
+        <li>In person at CUA (Pangborn Hall)</li>
+        <li>Each member brings the language and tools of their own field</li>
+        <li>Started November 2025, with five meetings planned before deciding next steps</li>
+      </ul>
+    </aside>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 class="sec-title">Roundtables</h2>
+    <p class="prose" style="margin-bottom:24px">Four threads keep coming back in our meetings. Each roundtable has its own page with what has been said so far, the open questions and the readings.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="tag">Neural engineering · Psychology</div>
+        <h3>From Signal to Experience</h3>
+        <p>How neural activity becomes color, fear or memory. Neural correlates, neuronal assemblies, motor imagery and brain-computer interfaces.</p>
+        <a class="btn" href="#perception">Open roundtable →</a>
+      </article>
+      <article class="card">
+        <div class="tag">Architecture · Art</div>
+        <h3>Dwelling: Space, Body &amp; Memory</h3>
+        <p>Architecture as the art of space making. Gesture, metaphor and memory, and why experience seems to need a body.</p>
+        <a class="btn" href="#dwelling">Open roundtable →</a>
+      </article>
+      <article class="card">
+        <div class="tag">Marketing · Technology</div>
+        <h3>Perceived Value: Interface &amp; Freedom</h3>
+        <p>Experience as something designed. Value, persuasion, the interface that shapes behavior, and where freedom sits in all of it.</p>
+        <a class="btn" href="#interface">Open roundtable →</a>
+      </article>
+      <article class="card">
+        <div class="tag">Philosophy · Theology</div>
+        <h3>The Journey to Truth Is an Experience</h3>
+        <p>The whole person: reason, emotion and instinct together, the hierarchy of values, and what makes an experience true.</p>
+        <a class="btn" href="#truth">Open roundtable →</a>
+      </article>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 class="sec-title">Meetings so far</h2>
+    <ol class="timeline">
+      <li><time datetime="2025-10-31">Oct 31, 2025</time><div><b>Invitation</b>A call to form a multidisciplinary study group on human experience at CUA.</div></li>
+      <li><time datetime="2025-11-03">Nov 3, 2025</time><div><b>The vision</b>The starting question, the format (one hour a month) and possible next steps.</div></li>
+      <li><time datetime="2025-12-03">Dec 3, 2025</time><div><b>First meeting</b>Getting to know each other and sharing our expertise and interests.</div></li>
+      <li><time datetime="2026-03-25">Mar 25, 2026</time><div><b>What does "experience" mean in your field?</b>Each discipline offered its definition and key words. Marta Botturi presented the architectural view.</div></li>
+      <li><time datetime="2026-04-22">Apr 22, 2026</time><div><b>The marketing perspective</b>John Egan on value, perception and the interface, followed by a discussion on freedom, embodiment and true experience.</div></li>
+    </ol>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 class="sec-title">Around the table</h2>
+    <div class="people">
+      <div class="person"><span>Architecture</span>Milton Shinberg</div>
+      <div class="person"><span>Architecture</span>Marta Botturi</div>
+      <div class="person"><span>Engineering</span>Alessandro Vato</div>
+      <div class="person"><span>Psychology</span>Elise Cardinale</div>
+      <div class="person"><span>Philosophy</span>Michele Averchi</div>
+      <div class="person"><span>Marketing</span>John Egan</div>
+      <div class="person open"><span>Theology</span>Seat open</div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap two">
+    <div class="prose">
+      <h2 class="sec-title">What comes next</h2>
+      <p>From the March meeting the group agreed on a short list of shared work:</p>
+      <ul>
+        <li>Each member writes a short definition of "experience" and the key words from their field.</li>
+        <li>A shared glossary of the words used with "experience" across disciplines, to find common terms and different usages.</li>
+        <li>A series of 45-minute talks: a 10-minute primer on each field's three main tools, then common views, then a personal perspective.</li>
+        <li>A white paper that brings the disciplines together.</li>
+        <li>A proposal for a center that can host this work at CUA.</li>
+      </ul>
+    </div>
+    <aside class="aside">
+      <h3>Shared materials</h3>
+      <ul>
+        <li><a href="https://drive.google.com/file/d/1ZYTGJkGmEEpcxcfOzGSU78mn0yPIS5SH/view" target="_blank" rel="noopener">Marta Botturi, Mar 25, 2026 (PDF)</a></li>
+        <li><a href="https://drive.google.com/file/d/1hrqlEe9YC7nKDvaF6DYbcMEQaRAdbLhR/view" target="_blank" rel="noopener">John Egan, Apr 22, 2026 (PDF)</a></li>
+        <li><a href="https://drive.google.com/file/d/1utIwAPEMQa-BpjF4dNQ2MTscpqRpJY0s/view" target="_blank" rel="noopener">Botturi, Mar 4, 2026 (PDF)</a></li>
+        <li><a href="https://docs.google.com/spreadsheets/d/15lPQUI2Y-cvr6F59TjAadHt1XwHNaBkKe5JIE58rzcQ/edit" target="_blank" rel="noopener">Keyword sheet by discipline</a></li>
+      </ul>
+    </aside>
+  </div></section>
+</div>
+
+<!-- ================= PERCEPTION ================= -->
+<div class="page" id="page-perception" hidden>
+  <div class="hero"><div class="wrap">
+    <div class="eyebrow">Roundtable · Neural engineering, Psychology, Neuroscience</div>
+    <h1>From Signal to Experience</h1>
+    <p class="q">How can an organism have an experience? How does the activity of neurons become a color, a fear, a smell remembered from childhood?</p>
+  </div></div>
+
+  <section><div class="wrap two">
+    <div class="prose">
+      <h2 class="sec-title">The question</h2>
+      <p>Electromagnetic radiation within a range of wavelengths is perceived as a color. A mechanical disturbance travelling through a medium is heard as a sound. Science can follow these signals into the brain, but the step from neural activity to lived experience is still open.</p>
+      <p>Engineers who build brain-computer interfaces work right at this step. A BCI mediates a two-way exchange between the brain and the world, and in rehabilitation it is used to change a person's experience of the world on purpose.</p>
+    </div>
+    <aside class="aside">
+      <h3>Useful phrase</h3>
+      <p><em>"What's out there"</em>: proposed in March as a plain way to name the information that reaches the brain from the environment, without deciding in advance what it is.</p>
+    </aside>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 class="sec-title">What we have said so far</h2>
+    <div class="voices">
+      <div class="voice"><div class="who">Psychology</div><p>Fear is a <em>latent construct</em>: we never see it directly, only through facial expression, heart rate and nervous activity. Different inputs capture the same construct, and each has its own errors. The subjective report still matters, even though it is the hardest part to measure.</p></div>
+      <div class="voice"><div class="who">Neuroscience</div><p>We can narrow the problem without being reductive by looking at the edge between unconscious and conscious processing, where the striatum and insula interact with the limbic system and prefrontal cortex.</p></div>
+      <div class="voice"><div class="who">Neural engineering</div><p>Newer accounts describe <em>neuronal assemblies</em> that form and move with context, more like a swarm of ants than fixed circuits. Neural correlates, motor imagery, action observation and mirror neurons all show that imagining or watching an action already produces activity that can drive an external device.</p></div>
+      <div class="voice"><div class="who">Physics · Philosophy</div><p>A simple movement of the hand is one experience for me, yet physics, psychology and philosophy describe it in ways that look incompatible: atoms and forces, or the expression of my will. The idea of an <em>essence</em> was offered as a possible bridge.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 class="sec-title">Questions for the roundtable</h2>
+    <ol class="questions">
+      <li>Can scattered measures (face, heart, brain) be unified into one experience, or does something always stay outside the measurement?</li>
+      <li>Where is the edge between unconscious processing and conscious experience, and is it a line or a gradient?</li>
+      <li>How is an experience stored? Can the smell of a childhood kitchen live in a network of neurons?</li>
+      <li>When a brain-computer interface changes how a person acts on the world, does it also change what that person experiences?</li>
+    </ol>
+  </div></section>
+
+  <section><div class="wrap two">
+    <div>
+      <h2 class="sec-title">Key words</h2>
+      <ul class="chips">
+        <li>Neural correlates</li><li>Neural activity</li><li>Sensory input</li><li>Motor output</li><li>Signal processing</li><li>Perception</li><li>Consciousness</li><li>Memory</li><li>Motor memory</li><li>Motor intention</li><li>Motor imagery</li><li>Action observation</li><li>Mirror neurons</li><li>Peripersonal space</li><li>Stimulus onset</li><li>Latent construct</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="sec-title">Readings</h2>
+      <ul class="reads">
+        <li><a href="https://www.newscientist.com/article/mg23230971-400-a-day-in-the-life-of-the-brain-hunts-consciousness/" target="_blank" rel="noopener">A Day in the Life of the Brain hunts consciousness</a><small>New Scientist, on neuronal assemblies</small></li>
+        <li><a href="https://docs.google.com/spreadsheets/d/15lPQUI2Y-cvr6F59TjAadHt1XwHNaBkKe5JIE58rzcQ/edit" target="_blank" rel="noopener">Keyword sheet</a><small>Neural engineering column</small></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section><div class="wrap pager"><a href="#home">← Home</a><a href="#dwelling">Next: Dwelling: Space, Body &amp; Memory →</a></div></section>
+</div>
+
+<!-- ================= DWELLING ================= -->
+<div class="page" id="page-dwelling" hidden>
+  <div class="hero"><div class="wrap">
+    <div class="eyebrow">Roundtable · Architecture, Art</div>
+    <h1>Dwelling: Space, Body &amp; Memory</h1>
+    <p class="q">What is the experience of an architectural space? What experience can we have of a painting, a building, a church?</p>
+  </div></div>
+
+  <section><div class="wrap two">
+    <div class="prose">
+      <h2 class="sec-title">The question</h2>
+      <p>Architecture is the <em class="hi">art of space making</em>. It begins by clearing land for living and giving it meaning. It satisfies physical needs, offers sensory and aesthetic experience, and carries a symbolic dimension: the architectural sign, the expression of a life in space and time.</p>
+      <p>In March the architects proposed three words that link the body to the building: <em class="hi">gesture</em>, <em class="hi">metaphor</em> and <em class="hi">memory</em>. Gesture joins body, intention and action. Metaphor joins thought and form. Memory joins emotion and place.</p>
+    </div>
+    <aside class="aside">
+      <h3>The architect's chain</h3>
+      <ul>
+        <li>Body, intention, action → <b>gesture</b></li>
+        <li>Thought, form → <b>metaphor</b></li>
+        <li>Emotion, place → <b>memory</b></li>
+      </ul>
+    </aside>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 class="sec-title">What we have said so far</h2>
+    <div class="voices">
+      <div class="voice"><div class="who">Architecture</div><p>A dwelling is more than shelter. Space and time, sensory experience and symbolic meaning all meet in it, and design works through gesture, metaphor and memory to make a place meaningful.</p></div>
+      <div class="voice"><div class="who">Neuroscience</div><p>Architectural memory is not stored in one place. Different kinds of memory are activated as we move through and use a building.</p></div>
+      <div class="voice"><div class="who">Engineering</div><p>If we take the body out of experience, what remains? Cognitive, emotional, sensory, behavioral and social responses all seem to need a body. Experience is connected with embodiment.</p></div>
+      <div class="voice"><div class="who">Architecture · Theology</div><p>Liturgy may be the most complete example: the shape of the church guides a physical journey, the senses are engaged by light, music and incense, and one takes part with others in something greater. Each Sunday the same building gives a new experience.</p></div>
+      <div class="voice"><div class="who">Marketing</div><p>Experience has a relationship with time. Does an experience keep changing as memory processes it, and can a later event change what an earlier one meant?</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 class="sec-title">Questions for the roundtable</h2>
+    <ol class="questions">
+      <li>How do gesture, metaphor and memory turn a space into a place?</li>
+      <li>Can there be human experience without a body? What do we lose when interaction with reality becomes only digital?</li>
+      <li>What is the relationship between experience and memory over time? Does an experience change as it is remembered?</li>
+      <li>What makes a building educate the people who use it, as a church does on every visit?</li>
+    </ol>
+  </div></section>
+
+  <section><div class="wrap two">
+    <div>
+      <h2 class="sec-title">Key words</h2>
+      <ul class="chips">
+        <li>Art of space making</li><li>Dwelling place</li><li>Sensory experience</li><li>Aesthetic experience</li><li>Symbolic dimension</li><li>Architectural sign</li><li>Space &amp; time</li><li>Gesture</li><li>Metaphor</li><li>Memory</li><li>Embodiment</li><li>Liturgy</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="sec-title">Readings</h2>
+      <ul class="reads">
+        <li><a href="https://www.miltonshinberg.com/people-centered-architecture" target="_blank" rel="noopener">Essential Guide to Human-Centered Architectural Design</a><small>Milton Shinberg</small></li>
+        <li><span>From Object to Experience: The New Culture of Architectural Design</span><small>Harry Francis Mallgrave, Bloomsbury, 2018</small></li>
+        <li><a href="https://drive.google.com/file/d/1ZYTGJkGmEEpcxcfOzGSU78mn0yPIS5SH/view" target="_blank" rel="noopener">Human experience and architecture</a><small>Marta Botturi, slides, Mar 25, 2026</small></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section><div class="wrap pager"><a href="#perception">← From Signal to Experience</a><a href="#interface">Next: Perceived Value →</a></div></section>
+</div>
+
+<!-- ================= INTERFACE ================= -->
+<div class="page" id="page-interface" hidden>
+  <div class="hero"><div class="wrap">
+    <div class="eyebrow">Roundtable · Marketing, Technology, AI</div>
+    <h1>Perceived Value: Interface &amp; Freedom</h1>
+    <p class="q">If experience can be designed, who is designing it, with what intent, and where is the freedom of the person who lives it?</p>
+  </div></div>
+
+  <section><div class="wrap two">
+    <div class="prose">
+      <h2 class="sec-title">The question</h2>
+      <p>For marketers, human experience is a mechanism through which people are attracted, engaged, persuaded and converted to take part in a value exchange and become attached to a brand. The brand is the perception of an offering in the mind of the customer, a form of stored value.</p>
+      <p>That narrow, practical view turned out to be a small model of human experience as a whole: a short journey in which someone is promised that the values they care about will be fulfilled. It raised the group's sharpest questions about technology, attention and freedom.</p>
+    </div>
+    <aside class="aside">
+      <h3>Egan's principles</h3>
+      <ul>
+        <li>All value is perceived value</li>
+        <li>Value can be tangible or intangible</li>
+        <li>All value is subjective</li>
+        <li>The interface determines the behavior</li>
+      </ul>
+    </aside>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 class="sec-title">What we have said so far</h2>
+    <div class="voices">
+      <div class="voice"><div class="who">Marketing</div><p>Value has functional, psychological, social and monetary parts. The psychological part matters most because it lasts and is personal. Perception and memory come from the interplay of instinct, emotion and reason, and a good campaign chooses which one to lead with.</p></div>
+      <div class="voice"><div class="who">Marketing</div><p>The interface determines the behavior. Small details, such as a mint given with the bill, change what people do. Phones capture hours of attention every day, and AI assistants are now moving into advertising.</p></div>
+      <div class="voice"><div class="who">Engineering</div><p>Where is the boundary of the interface? If much of the response is subconscious and the intent behind a feature is hidden, where is the person's freedom and awareness?</p></div>
+      <div class="voice"><div class="who">Philosophy</div><p>If values have some objectivity, persuasion does not have to be manipulation. A good story can reveal a value that is really there and that a layperson could not see alone. The same tool can convey what is there or invent what is not.</p></div>
+      <div class="voice"><div class="who">Philosophy</div><p>Technology seems to train us for instant gratification. Pleasure becomes the goal, and we slowly lose the capacity to look for higher values, such as reading a long novel.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 class="sec-title">Questions for the roundtable</h2>
+    <ol class="questions">
+      <li>Where does the interface end? Is part of it already inside the person, in memory and habit?</li>
+      <li>What is new about today's technology compared with the newspaper or the television? Is it a question of agency?</li>
+      <li>How do we tell persuasion that reveals real value from manipulation? Is intent the test?</li>
+      <li>If AI is a tool, how do we keep human judgment, truth and real connection from being handed over to it?</li>
+    </ol>
+  </div></section>
+
+  <section><div class="wrap two">
+    <div>
+      <h2 class="sec-title">Key words</h2>
+      <ul class="chips">
+        <li>Value</li><li>Perception</li><li>Brand</li><li>Customer journey</li><li>Interface</li><li>Medium</li><li>Reciprocity</li><li>Attention</li><li>Agency</li><li>Freedom</li><li>Intent</li><li>Instant gratification</li><li>Artificial intelligence</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="sec-title">Readings</h2>
+      <ul class="reads">
+        <li><a href="https://drive.google.com/file/d/1hrqlEe9YC7nKDvaF6DYbcMEQaRAdbLhR/view" target="_blank" rel="noopener">The marketing perspective</a><small>John Egan, slides, Apr 22, 2026</small></li>
+        <li><span>Interview with Taylor Black on AI and the Church</span><small>Leonum Institute, CUA. AI as a tool that should augment, not replace, human judgment</small></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section><div class="wrap pager"><a href="#dwelling">← Dwelling: Space, Body &amp; Memory</a><a href="#truth">Next: The Journey to Truth →</a></div></section>
+</div>
+
+<!-- ================= TRUTH ================= -->
+<div class="page" id="page-truth" hidden>
+  <div class="hero"><div class="wrap">
+    <div class="eyebrow">Roundtable · Philosophy, Theology</div>
+    <h1>The Journey to Truth Is an Experience</h1>
+    <p class="q">If that statement is true, we need to understand what an experience is. What happens when one part of the person is left out?</p>
+  </div></div>
+
+  <section><div class="wrap two">
+    <div class="prose">
+      <h2 class="sec-title">The question</h2>
+      <p>Phenomenology describes the structures of experience and consciousness: how things are given to us, what they mean, and how we use them to find our way in the world. Theology adds a strong claim, that the journey to truth is itself an experience.</p>
+      <p>The group keeps returning to the <em class="hi">whole person</em>. Reason, will and passions, or instinct, emotion and reason, are only parts. When one is pressed alone, by marketing, by technology or even in education and religious life, the person becomes easier to move and less free.</p>
+    </div>
+    <aside class="aside">
+      <h3>A working definition</h3>
+      <p>Something happens, and the person is <b>changed</b> by it. Without a change in the subject there is reaction, but no real experience.</p>
+    </aside>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 class="sec-title">What we have said so far</h2>
+    <div class="voices">
+      <div class="voice"><div class="who">Philosophy</div><p>Max Scheler orders values from the pleasant and the vital up to the spiritual (aesthetic, moral) and finally the holy. The structure is objective, but people and cultures can rearrange it, for example by putting health above holiness.</p></div>
+      <div class="voice"><div class="who">Theology</div><p>Following Luigi Giussani: experience includes a judgment, not only a reaction. You cannot understand a word unless you have perceived the reality it refers to. Freedom is defined as the capacity for God.</p></div>
+      <div class="voice"><div class="who">Engineering · Theology</div><p>The Incarnation changes the order of values. The senses are no longer the lowest rung: bread, a gaze, a meeting can carry the highest value. Zacchaeus was changed by a look, the woman at the well by being understood.</p></div>
+      <div class="voice"><div class="who">Marketing</div><p>The charioteer of reason, will and passions could be compared with the neurological picture of instinct, emotion and reason. A saint shows these parts acting together, like a symphony.</p></div>
+      <div class="voice"><div class="who">Psychology · Engineering</div><p>We need a common language before we can unify our views. Each discipline uses "experience" differently, which is why the group is building a shared glossary.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2 class="sec-title">Questions for the roundtable</h2>
+    <ol class="questions">
+      <li>Which qualifier do we need: real, authentic or true experience? Is "true" the spectrum, since the journey to truth is an experience?</li>
+      <li>Does every experience require a change in the person? What is the difference between a reaction and an experience?</li>
+      <li>How does the charioteer (reason, will, passions) relate to instinct, emotion and reason in the brain?</li>
+      <li>How can faith and culture, and the sciences and theology, reach the unity of knowledge the Church asks for?</li>
+    </ol>
+  </div></section>
+
+  <section><div class="wrap two">
+    <div>
+      <h2 class="sec-title">Key words</h2>
+      <ul class="chips">
+        <li>Phenomenology</li><li>Essence</li><li>Hierarchy of values</li><li>Judgment</li><li>Freedom</li><li>Reason, will, passions</li><li>Whole person</li><li>Incarnation</li><li>True experience</li><li>Education</li><li>Unity of knowledge</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="sec-title">Readings</h2>
+      <ul class="reads">
+        <li><a href="https://www.vatican.va/roman_curia/congregations/cfaith/cti_documents/rc_cti_doc_20260304_quo-vadis-humanits_en.html" target="_blank" rel="noopener">Quo vadis, humanitas?</a><small>International Theological Commission, 2026. Christian anthropology and the future of humanity</small></li>
+        <li><a href="https://www.vatican.va/content/leo-xiv/en/homilies/2025/documents/20251027-messa-univ-pontificie.html" target="_blank" rel="noopener">Holy Mass with students from Pontifical Universities</a><small>Pope Leo XIV, Oct 27, 2025. On the grace of an overarching vision</small></li>
+        <li><a href="https://www.vatican.va/content/leo-xiv/it/audiences/2026/documents/20261028-udienza-generale.html" target="_blank" rel="noopener">General Audience on Gaudium et spes 53–62</a><small>Pope Leo XIV, Oct 28, 2026. Faith, culture and the unity of knowledge (Italian)</small></li>
+        <li><span>The Religious Sense</span><small>Luigi Giussani</small></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section><div class="wrap pager"><a href="#interface">← Perceived Value</a><a href="#home">Back to home →</a></div></section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Study Group on Human Experience</h3>
+      <p>An interdisciplinary initiative at The Catholic University of America exploring the question: what is human experience?</p>
+    </div>
+    <div>
+      <h3>Navigate this site</h3>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#perception">From Signal to Experience</a></li>
+        <li><a href="#dwelling">Dwelling: Space, Body &amp; Memory</a></li>
+        <li><a href="#interface">Perceived Value: Interface &amp; Freedom</a></li>
+        <li><a href="#truth">The Journey to Truth Is an Experience</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Where we meet</h3>
+      <p>Pangborn Hall, The Catholic University of America<br>620 Michigan Ave. NE, Washington, DC 20064</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var pages=["home","perception","dwelling","interface","truth"];
+  function show(){
+    var h=(location.hash||"").replace("#","");
+    if(pages.indexOf(h)<0) h="home";
+    pages.forEach(function(p){
+      var el=document.getElementById("page-"+p);
+      if(el) el.hidden=(p!==h);
+    });
+    document.querySelectorAll("[data-link]").forEach(function(a){
+      if(a.getAttribute("data-link")===h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show);
+  show();
+})();
+</script>
+
+</body>
+</html>
