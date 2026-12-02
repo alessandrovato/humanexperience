@@ -53,10 +53,19 @@ p{margin:0}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--band);color:var(--band-ink)}
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap;padding-block:8px}
 .brand{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--band-ink);text-decoration:none;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:.14em;padding:4px 10px 4px 12px;border:2px solid var(--band-ink);border-radius:4px;line-height:1}
+.brand .name{display:block;min-width:0;white-space:normal;max-width:210px;font-size:.92rem;line-height:1.2}
+.brand .name small{margin-top:2px}
+@media (max-width:520px){.brand{white-space:normal}.brand .mark{font-size:1.1rem}.brand .name{font-size:.92rem}}
+.arche{display:grid;gap:6px;justify-items:start}
+.arche .big{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:.22em;line-height:1;padding:8px 14px 8px 18px;background:var(--band-ink);color:var(--band);border-radius:4px}
+.arche .full{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.arche .full b{color:#fff;font-weight:800;border-bottom:2px solid var(--accent)}
 .brand small{display:block;font-family:var(--body);font-weight:400;font-size:.72rem;opacity:.8;letter-spacing:.04em}
 nav{margin-left:auto;min-width:0;max-width:100%;overflow-x:auto}
-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-nav a{display:block;padding:8px 12px;color:var(--band-ink);text-decoration:none;font-weight:500;font-size:.92rem;white-space:nowrap;border-bottom:3px solid transparent}
+nav ul{display:flex;gap:0;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:8px 8px;color:var(--band-ink);text-decoration:none;font-weight:500;font-size:.92rem;white-space:nowrap;border-bottom:3px solid transparent}
 nav a[aria-current="page"]{border-bottom-color:var(--accent)}
 nav a:hover{background:rgba(255,255,255,.08)}
 
@@ -158,7 +167,7 @@ footer a{color:var(--band-ink)}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#home">Study Group on Human Experience<small>The Catholic University of America</small></a>
+    <a class="brand" href="#home"><span class="mark">ARCHE</span><span class="name">Study Group on Human Experience<small>The Catholic University of America</small></span></a>
     <nav aria-label="Site">
       <ul>
         <li><a href="#home" data-link="home">Home</a></li>
@@ -178,7 +187,7 @@ footer a{color:var(--band-ink)}
 <div class="page" id="page-home">
   <div class="hero has-art"><div class="wrap">
     <div class="txt">
-      <div class="eyebrow">ARCHE · Academic Research Center of Human Experience</div>
+      <div class="arche"><span class="big">ARCHE</span><span class="full"><b>A</b>cademic <b>R</b>esearch <b>C</b>enter of <b>H</b>uman <b>E</b>xperience</span></div>
       <h1>What is human experience?</h1>
       <p class="lede">An interdisciplinary study group at The Catholic University of America. We bring neuroscience, engineering, psychology, art, architecture, marketing, philosophy and theology into dialogue around one of the most fundamental questions we can ask.</p>
     </div>
